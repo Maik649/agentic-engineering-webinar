@@ -142,7 +142,7 @@
       "day": 15,
       "type": "text",
       "question": "Welcher Baum ist der klassische Weihnachtsbaum?",
-      "answers": ["tanne", "fichte", "nadelbaum"],
+      "answers": ["tanne", "tannenbaum", "fichte", "nadelbaum"],
       "rewardEmoji": "🌲",
       "reward": "Immergrün durch die Winterzeit!"
     },
