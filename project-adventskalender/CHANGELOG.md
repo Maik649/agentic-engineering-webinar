@@ -13,3 +13,4 @@
 - Großes weihnachtliches Finale an Türchen 24 hinzugefügt, inklusive Wiederholen.
 - Datums-Freischaltung ist jetzt standardmäßig aktiv; mit `?dateLock=0` bleibt der Kalender
   frei durchspielbar.
+- Weihnachtliches Favicon (Tannenbaum) hinzugefügt.
