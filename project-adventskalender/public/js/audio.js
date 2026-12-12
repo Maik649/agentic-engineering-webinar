@@ -76,6 +76,32 @@ export function playCorrect() {
   ]);
 }
 
+export function playTick() {
+  const context = getContext();
+  if (!context) {
+    return;
+  }
+
+  playNote(context, {
+    frequency: 880,
+    delay: 0,
+    duration: 0.08,
+    peak: 0.03,
+    type: "triangle",
+  });
+}
+
+export function playFinale() {
+  playSequence([
+    { frequency: 523.25, delay: 0, duration: 0.45 },
+    { frequency: 659.25, delay: 0.18, duration: 0.45 },
+    { frequency: 783.99, delay: 0.36, duration: 0.5 },
+    { frequency: 1046.5, delay: 0.56, duration: 0.7, peak: 0.06 },
+    { frequency: 1318.51, delay: 0.86, duration: 0.7, peak: 0.05 },
+    { frequency: 1046.5, delay: 1.2, duration: 0.9, peak: 0.045 },
+  ]);
+}
+
 export function playWrong() {
   const context = getContext();
   if (!context) {

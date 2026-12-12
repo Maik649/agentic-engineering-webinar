@@ -13,6 +13,11 @@ npm run adventskalender
 
 Dann **http://localhost:3000** öffnen.
 
+Datums-Logik testen (ohne Code-Änderung):
+
+- `?dateLock=1` aktiviert die Freischaltung nach Datum.
+- `?today=8` simuliert den 8. Dezember (nur in Kombination mit `dateLock=1`).
+
 ## Struktur
 
 ```
@@ -25,6 +30,8 @@ project-adventskalender/
 │       ├── app.js        # Spiellogik & Rendering
 │       ├── api.js        # Aufgaben laden
 │       ├── audio.js      # synthetische Soundeffekte (Web Audio API)
+│       ├── config.js     # DATE_LOCK_ENABLED + Test-Parameter
+│       ├── dateLock.js   # Datums-Freischaltung & Nachhol-Logik
 │       └── storage.js    # versionierter localStorage-Zustand
 ├── specs/                # gehärtete Specs (Grill-Protokolle)
 ├── docs/adr/             # Architektur-Entscheidungen
@@ -33,5 +40,6 @@ project-adventskalender/
 
 ## Stand
 
-Epic 1 (Kalender & Quiz-Kern) ist umgesetzt: Grid, Zustände, `mc`-Fragen, Belohnungen,
-Persistenz, Reset, Sound. Epic 2 (Datums-Logik, `text`/`speedclick`, Finale) folgt.
+Beide Epics sind umgesetzt: gemischtes 24er-Grid, sequenzielle Freischaltung, `mc`-/`text`-/
+`speedclick`-Aufgaben, Belohnungen, Persistenz, Reset, Sound, optionale Datums-Freischaltung
+mit Nachhol-Logik und das weihnachtliche Finale an Türchen 24.
