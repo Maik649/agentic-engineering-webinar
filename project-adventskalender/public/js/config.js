@@ -8,11 +8,11 @@ function readBooleanParam(name, fallback) {
 }
 
 /**
- * Datums-Freischaltung: false = rein sequenziell (Workshop-Demo),
- * true = Türchen D ab dem D. Dezember. Ohne Code-Änderung umschaltbar
- * über ?dateLock=1. Mit ?today=8 lässt sich ein Tag simulieren.
+ * Datums-Freischaltung: true = Türchen D öffnet am D. Dezember (Standard).
+ * Mit ?dateLock=0 lässt sich der Kalender frei durchspielen.
+ * Mit ?today=8 lässt sich ein Tag simulieren.
  */
-export const DATE_LOCK_ENABLED = readBooleanParam("dateLock", false);
+export const DATE_LOCK_ENABLED = readBooleanParam("dateLock", true);
 
 const simulatedToday = Number(params.get("today"));
 export const SIMULATED_TODAY =

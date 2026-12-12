@@ -11,3 +11,5 @@
 - Text- und Speedclick-Türchen als zusätzliche Aufgabentypen ergänzt.
 - Optionale Datums-Freischaltung mit Nachhol-Logik eingebaut (`?dateLock=1`).
 - Großes weihnachtliches Finale an Türchen 24 hinzugefügt, inklusive Wiederholen.
+- Datums-Freischaltung ist jetzt standardmäßig aktiv; mit `?dateLock=0` bleibt der Kalender
+  frei durchspielbar.

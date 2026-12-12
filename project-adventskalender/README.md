@@ -13,10 +13,12 @@ npm run adventskalender
 
 Dann **http://localhost:3000** öffnen.
 
-Datums-Logik testen (ohne Code-Änderung):
+Datums-Freischaltung:
 
-- `?dateLock=1` aktiviert die Freischaltung nach Datum.
-- `?today=8` simuliert den 8. Dezember (nur in Kombination mit `dateLock=1`).
+- Standardmäßig **aktiv**: Türchen D öffnet am D. Dezember. Verpasste Tage sind der Reihe nach
+  nachholbar, zukünftige Tage bleiben verriegelt.
+- `?dateLock=0` deaktiviert die Datums-Prüfung (Kalender frei durchspielbar, z. B. für Demos).
+- `?today=8` simuliert den 8. Dezember (zum Testen).
 
 ## Struktur
 
@@ -40,6 +42,6 @@ project-adventskalender/
 
 ## Stand
 
-Beide Epics sind umgesetzt: gemischtes 24er-Grid, sequenzielle Freischaltung, `mc`-/`text`-/
-`speedclick`-Aufgaben, Belohnungen, Persistenz, Reset, Sound, optionale Datums-Freischaltung
-mit Nachhol-Logik und das weihnachtliche Finale an Türchen 24.
+Beide Epics sind umgesetzt: gemischtes 24er-Grid, datumsbasierte Freischaltung (standardmäßig
+aktiv, abschaltbar), `mc`-/`text`-/`speedclick`-Aufgaben, Belohnungen, Persistenz, Reset, Sound,
+Nachhol-Logik und das weihnachtliche Finale an Türchen 24.
