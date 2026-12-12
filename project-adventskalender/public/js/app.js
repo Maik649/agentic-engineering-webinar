@@ -102,6 +102,9 @@ function updateProgress() {
     elements.status.textContent = "Beginne mit Türchen 1.";
   } else if (next !== null) {
     elements.status.textContent = `Weiter geht es mit Türchen ${next}.`;
+  } else if (DATE_LOCK_ENABLED && allowedDay === 0) {
+    elements.status.textContent =
+      "Die Datums-Freischaltung ist aktiv — das erste Türchen öffnet am 1. Dezember.";
   } else if (DATE_LOCK_ENABLED) {
     elements.status.textContent = "Heute ist kein weiteres Türchen freigeschaltet. Schau morgen wieder vorbei.";
   } else {
@@ -152,6 +155,10 @@ function renderCalendar() {
 }
 
 function lockedMessage(day) {
+  if (DATE_LOCK_ENABLED && allowedDay === 0) {
+    return "Die Datums-Freischaltung ist aktiv — das erste Türchen öffnet am 1. Dezember.";
+  }
+
   if (DATE_LOCK_ENABLED && day > allowedDay) {
     return `Türchen ${day} wird erst am ${day}. Dezember freigeschaltet.`;
   }
