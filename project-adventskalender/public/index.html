@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ein weihnachtlicher Adventskalender mit 24 Quiz-Türchen." />
+    <title>Adventskalender-Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-title">
+        <h1>🎄 Adventskalender-Quiz</h1>
+        <p class="subtitle">Löse ein Türchen nach dem anderen — bis zum großen Fest.</p>
+      </div>
+
+      <div class="header-actions">
+        <p class="progress" id="progress" aria-live="polite">0 von 24 Türchen gelöst</p>
+        <button
+          type="button"
+          class="icon-button"
+          id="mute-toggle"
+          aria-pressed="false"
+          aria-label="Ton ausschalten"
+          title="Ton ausschalten"
+        >
+          🔊
+        </button>
+        <button type="button" class="ghost-button" id="reset-button">Zurücksetzen</button>
+      </div>
+    </header>
+
+    <main>
+      <div
+        class="calendar"
+        id="calendar"
+        role="group"
+        aria-label="Adventskalender mit 24 Türchen"
+      ></div>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog class="modal task-modal" id="task-dialog" aria-labelledby="task-title">
+      <p class="eyebrow" id="task-day"></p>
+      <h2 id="task-title">Aufgabe</h2>
+      <div id="task-body"></div>
+      <p class="feedback" id="task-feedback" role="status" aria-live="polite"></p>
+      <button type="button" class="ghost-button" id="task-close">Schließen</button>
+    </dialog>
+
+    <dialog class="modal reward-modal" id="reward-dialog" aria-labelledby="reward-title">
+      <div class="reward-emoji" id="reward-emoji" aria-hidden="true"></div>
+      <h2 id="reward-title">Geschafft!</h2>
+      <p class="reward-text" id="reward-text"></p>
+      <button type="button" class="primary-button" id="reward-close">Weiter</button>
+    </dialog>
+
+    <dialog class="modal reset-modal" id="reset-dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Fortschritt zurücksetzen?</h2>
+      <p>
+        Alle gelösten Türchen werden gelöscht und der Kalender wird neu gemischt.
+        Das lässt sich nicht rückgängig machen.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button" id="reset-cancel">Abbrechen</button>
+        <button type="button" class="danger-button" id="reset-confirm">Zurücksetzen</button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="status-message">Bitte aktiviere JavaScript, um den Adventskalender zu spielen.</p>
+    </noscript>
+  </body>
+</html>
