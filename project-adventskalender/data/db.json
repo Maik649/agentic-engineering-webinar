@@ -23,10 +23,9 @@
     {
       "id": 3,
       "day": 3,
-      "type": "mc",
+      "type": "text",
       "question": "Wie viele Türchen hat ein klassischer Adventskalender?",
-      "options": ["12", "24", "31", "36"],
-      "correctIndex": 1,
+      "answers": ["24", "vierundzwanzig"],
       "rewardEmoji": "🔢",
       "reward": "24 Türchen voller Vorfreude!"
     },
@@ -63,22 +62,21 @@
     {
       "id": 7,
       "day": 7,
-      "type": "mc",
+      "type": "text",
       "question": "Welches Gewürz kommt typischerweise in Lebkuchen?",
-      "options": ["Zimt", "Oregano", "Curry", "Basilikum"],
-      "correctIndex": 0,
+      "answers": ["zimt"],
       "rewardEmoji": "🍪",
       "reward": "Frischer Lebkuchen duftet durchs Haus!"
     },
     {
       "id": 8,
       "day": 8,
-      "type": "mc",
-      "question": "An welchem Tag ist Heiligabend?",
-      "options": ["23. Dezember", "24. Dezember", "25. Dezember", "26. Dezember"],
-      "correctIndex": 1,
-      "rewardEmoji": "🕯️",
-      "reward": "Der Abend der Bescherung!"
+      "type": "speedclick",
+      "question": "Klicke die Symbole in der richtigen Reihenfolge.",
+      "sequence": ["🎁", "⭐", "🔔", "🎄", "❄️"],
+      "timeLimitSeconds": 20,
+      "rewardEmoji": "⚡",
+      "reward": "Blitzschnell gemeistert!"
     },
     {
       "id": 9,
@@ -113,10 +111,9 @@
     {
       "id": 12,
       "day": 12,
-      "type": "mc",
+      "type": "text",
       "question": "Was backt man traditionell in der Adventszeit?",
-      "options": ["Plätzchen", "Pizza", "Sushi", "Burger"],
-      "correctIndex": 0,
+      "answers": ["plätzchen", "plaetzchen", "keks", "kekse"],
       "rewardEmoji": "🍪",
       "reward": "Halber Weg — die Plätzchendose füllt sich!"
     },
@@ -143,10 +140,9 @@
     {
       "id": 15,
       "day": 15,
-      "type": "mc",
+      "type": "text",
       "question": "Welcher Baum ist der klassische Weihnachtsbaum?",
-      "options": ["Tanne", "Eiche", "Buche", "Ahorn"],
-      "correctIndex": 0,
+      "answers": ["tanne", "tannenbaum", "fichte", "nadelbaum"],
       "rewardEmoji": "🌲",
       "reward": "Immergrün durch die Winterzeit!"
     },
@@ -163,12 +159,12 @@
     {
       "id": 17,
       "day": 17,
-      "type": "mc",
-      "question": "Wann beginnt die Adventszeit?",
-      "options": ["Am 1. Dezember", "Vier Sonntage vor Weihnachten", "Am 6. Dezember", "Am 24. Dezember"],
-      "correctIndex": 1,
-      "rewardEmoji": "🕯️",
-      "reward": "Vier Kerzen für vier Wochen!"
+      "type": "speedclick",
+      "question": "Klicke die Symbole in der richtigen Reihenfolge.",
+      "sequence": ["🕯️", "🍪", "🦌", "⭐", "🔔", "🎄", "❄️"],
+      "timeLimitSeconds": 20,
+      "rewardEmoji": "⚡",
+      "reward": "Blitzschnell gemeistert!"
     },
     {
       "id": 18,
@@ -193,10 +189,9 @@
     {
       "id": 20,
       "day": 20,
-      "type": "mc",
-      "question": "Auf welches Datum fällt der erste Weihnachtstag?",
-      "options": ["25. Dezember", "24. Dezember", "26. Dezember", "1. Januar"],
-      "correctIndex": 0,
+      "type": "text",
+      "question": "Wie viele Kerzen hat ein klassischer Adventskranz?",
+      "answers": ["4", "vier"],
       "rewardEmoji": "📅",
       "reward": "Fast geschafft bis zum Fest!"
     },
@@ -213,10 +208,9 @@
     {
       "id": 22,
       "day": 22,
-      "type": "mc",
+      "type": "text",
       "question": "Welches Rentier hat eine besonders bekannte rote Nase?",
-      "options": ["Rudolph", "Dasher", "Dancer", "Comet"],
-      "correctIndex": 0,
+      "answers": ["rudolph", "rudolf"],
       "rewardEmoji": "🦌",
       "reward": "Rudolph leuchtet den Weg!"
     },

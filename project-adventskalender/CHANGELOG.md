@@ -8,3 +8,6 @@
 - Multiple-Choice-Quiz mit sequenzieller Freischaltung und kleinen Belohnungen ergänzt.
 - Fortschritt und Türchen-Anordnung bleiben über Reloads erhalten; Reset-Dialog eingebaut.
 - Weihnachtliche Soundeffekte mit Mute-Schalter hinzugefügt.
+- Text- und Speedclick-Türchen als zusätzliche Aufgabentypen ergänzt.
+- Optionale Datums-Freischaltung mit Nachhol-Logik eingebaut (`?dateLock=1`).
+- Großes weihnachtliches Finale an Türchen 24 hinzugefügt, inklusive Wiederholen.
