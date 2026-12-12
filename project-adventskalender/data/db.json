@@ -1,0 +1,244 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "day": 1,
+      "type": "mc",
+      "question": "Welche Pflanze küsst man sich traditionell unter?",
+      "options": ["Tanne", "Mistelzweig", "Stechpalme", "Efeu"],
+      "correctIndex": 1,
+      "rewardEmoji": "🌟",
+      "reward": "Den Mistelzweig gefunden!"
+    },
+    {
+      "id": 2,
+      "day": 2,
+      "type": "mc",
+      "question": "In welchem Monat feiern wir Weihnachten?",
+      "options": ["November", "Dezember", "Januar", "Oktober"],
+      "correctIndex": 1,
+      "rewardEmoji": "🎄",
+      "reward": "Ein Türchen näher am Fest!"
+    },
+    {
+      "id": 3,
+      "day": 3,
+      "type": "mc",
+      "question": "Wie viele Türchen hat ein klassischer Adventskalender?",
+      "options": ["12", "24", "31", "36"],
+      "correctIndex": 1,
+      "rewardEmoji": "🔢",
+      "reward": "24 Türchen voller Vorfreude!"
+    },
+    {
+      "id": 4,
+      "day": 4,
+      "type": "mc",
+      "question": "Welche Tiere ziehen den Schlitten des Weihnachtsmanns?",
+      "options": ["Elche", "Rentiere", "Pferde", "Hunde"],
+      "correctIndex": 1,
+      "rewardEmoji": "🦌",
+      "reward": "Die Rentiere sind startklar!"
+    },
+    {
+      "id": 5,
+      "day": 5,
+      "type": "mc",
+      "question": "Wie heißt der Weihnachtsmann im englischsprachigen Raum?",
+      "options": ["Father Christmas", "Santa Claus", "Saint Nick", "Noel"],
+      "correctIndex": 1,
+      "rewardEmoji": "🎅",
+      "reward": "Ho ho ho — richtig geraten!"
+    },
+    {
+      "id": 6,
+      "day": 6,
+      "type": "mc",
+      "question": "Was schmückt traditionell die Spitze des Weihnachtsbaums?",
+      "options": ["Stern", "Kugel", "Kerze", "Engel"],
+      "correctIndex": 0,
+      "rewardEmoji": "⭐",
+      "reward": "Der Stern strahlt über dem Baum!"
+    },
+    {
+      "id": 7,
+      "day": 7,
+      "type": "mc",
+      "question": "Welches Gewürz kommt typischerweise in Lebkuchen?",
+      "options": ["Zimt", "Oregano", "Curry", "Basilikum"],
+      "correctIndex": 0,
+      "rewardEmoji": "🍪",
+      "reward": "Frischer Lebkuchen duftet durchs Haus!"
+    },
+    {
+      "id": 8,
+      "day": 8,
+      "type": "mc",
+      "question": "An welchem Tag ist Heiligabend?",
+      "options": ["23. Dezember", "24. Dezember", "25. Dezember", "26. Dezember"],
+      "correctIndex": 1,
+      "rewardEmoji": "🕯️",
+      "reward": "Der Abend der Bescherung!"
+    },
+    {
+      "id": 9,
+      "day": 9,
+      "type": "mc",
+      "question": "Welcher Tag folgt auf den ersten Weihnachtstag?",
+      "options": ["Silvester", "Zweiter Weihnachtstag", "Nikolaustag", "Erster Advent"],
+      "correctIndex": 1,
+      "rewardEmoji": "🍽️",
+      "reward": "Ein Festtag zum Nachfeiern!"
+    },
+    {
+      "id": 10,
+      "day": 10,
+      "type": "mc",
+      "question": "Was leuchtet in der Weihnachtsgeschichte am Himmel?",
+      "options": ["Stern", "Mond", "Sonne", "Regenbogen"],
+      "correctIndex": 0,
+      "rewardEmoji": "✨",
+      "reward": "Der Stern von Bethlehem!"
+    },
+    {
+      "id": 11,
+      "day": 11,
+      "type": "mc",
+      "question": "Welche Farbe hat der klassische Weihnachtsmann-Anzug?",
+      "options": ["Blau", "Rot", "Grün", "Schwarz"],
+      "correctIndex": 1,
+      "rewardEmoji": "🧣",
+      "reward": "Rot wie die Weihnachtszeit!"
+    },
+    {
+      "id": 12,
+      "day": 12,
+      "type": "mc",
+      "question": "Was backt man traditionell in der Adventszeit?",
+      "options": ["Plätzchen", "Pizza", "Sushi", "Burger"],
+      "correctIndex": 0,
+      "rewardEmoji": "🍪",
+      "reward": "Halber Weg — die Plätzchendose füllt sich!"
+    },
+    {
+      "id": 13,
+      "day": 13,
+      "type": "mc",
+      "question": "An welchem Tag stellt man traditionell die Stiefel für den Nikolaus vor die Tür?",
+      "options": ["6. Dezember", "24. Dezember", "1. Advent", "Silvester"],
+      "correctIndex": 0,
+      "rewardEmoji": "🥾",
+      "reward": "Der Nikolaus war schon da!"
+    },
+    {
+      "id": 14,
+      "day": 14,
+      "type": "mc",
+      "question": "Welches Lied beginnt mit „Stille Nacht, heilige Nacht“?",
+      "options": ["Stille Nacht", "O Tannenbaum", "Jingle Bells", "White Christmas"],
+      "correctIndex": 0,
+      "rewardEmoji": "🎶",
+      "reward": "Ein Lied für die stille Zeit!"
+    },
+    {
+      "id": 15,
+      "day": 15,
+      "type": "mc",
+      "question": "Welcher Baum ist der klassische Weihnachtsbaum?",
+      "options": ["Tanne", "Eiche", "Buche", "Ahorn"],
+      "correctIndex": 0,
+      "rewardEmoji": "🌲",
+      "reward": "Immergrün durch die Winterzeit!"
+    },
+    {
+      "id": 16,
+      "day": 16,
+      "type": "mc",
+      "question": "Was hängt man traditionell an den Weihnachtsbaum?",
+      "options": ["Kugeln", "Socken", "Schuhe", "Teller"],
+      "correctIndex": 0,
+      "rewardEmoji": "🔔",
+      "reward": "Glanz und Glocke am Baum!"
+    },
+    {
+      "id": 17,
+      "day": 17,
+      "type": "mc",
+      "question": "Wann beginnt die Adventszeit?",
+      "options": ["Am 1. Dezember", "Vier Sonntage vor Weihnachten", "Am 6. Dezember", "Am 24. Dezember"],
+      "correctIndex": 1,
+      "rewardEmoji": "🕯️",
+      "reward": "Vier Kerzen für vier Wochen!"
+    },
+    {
+      "id": 18,
+      "day": 18,
+      "type": "mc",
+      "question": "Welche Farbe haben die meisten Kerzen auf dem Adventskranz?",
+      "options": ["Rot", "Blau", "Grün", "Gelb"],
+      "correctIndex": 0,
+      "rewardEmoji": "❤️",
+      "reward": "Rot brennt die erste Kerze!"
+    },
+    {
+      "id": 19,
+      "day": 19,
+      "type": "mc",
+      "question": "Was bringt der Weihnachtsmann traditionell in seinem Sack?",
+      "options": ["Geschenke", "Kohle", "Holz", "Sand"],
+      "correctIndex": 0,
+      "rewardEmoji": "🎁",
+      "reward": "Der Sack ist prall gefüllt!"
+    },
+    {
+      "id": 20,
+      "day": 20,
+      "type": "mc",
+      "question": "Auf welches Datum fällt der erste Weihnachtstag?",
+      "options": ["25. Dezember", "24. Dezember", "26. Dezember", "1. Januar"],
+      "correctIndex": 0,
+      "rewardEmoji": "📅",
+      "reward": "Fast geschafft bis zum Fest!"
+    },
+    {
+      "id": 21,
+      "day": 21,
+      "type": "mc",
+      "question": "Was ist ein typisches Weihnachtsgetränk?",
+      "options": ["Glühwein", "Limonade", "Eistee", "Kaffee"],
+      "correctIndex": 0,
+      "rewardEmoji": "☕",
+      "reward": "Warm durch die kalte Zeit!"
+    },
+    {
+      "id": 22,
+      "day": 22,
+      "type": "mc",
+      "question": "Welches Rentier hat eine besonders bekannte rote Nase?",
+      "options": ["Rudolph", "Dasher", "Dancer", "Comet"],
+      "correctIndex": 0,
+      "rewardEmoji": "🦌",
+      "reward": "Rudolph leuchtet den Weg!"
+    },
+    {
+      "id": 23,
+      "day": 23,
+      "type": "mc",
+      "question": "Was zündet man auf dem Adventskranz an?",
+      "options": ["Kerzen", "Wunderkerzen", "Fackeln", "Laternen"],
+      "correctIndex": 0,
+      "rewardEmoji": "🕯️",
+      "reward": "Nur noch ein Türchen!"
+    },
+    {
+      "id": 24,
+      "day": 24,
+      "type": "mc",
+      "question": "In welcher Stadt steht der berühmte Christkindlesmarkt?",
+      "options": ["Nürnberg", "Hamburg", "Berlin", "München"],
+      "correctIndex": 0,
+      "rewardEmoji": "🎁",
+      "reward": "Alle 24 Türchen sind gelöst!"
+    }
+  ]
+}
