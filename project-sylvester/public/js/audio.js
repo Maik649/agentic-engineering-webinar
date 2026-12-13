@@ -97,3 +97,41 @@ export function playWrong() {
     type: "triangle",
   });
 }
+
+export function playTick() {
+  playSequence([
+    { frequency: 1046.5, delay: 0, duration: 0.06, peak: 0.025, type: "triangle" },
+  ]);
+}
+
+export function playFinale() {
+  playSequence([
+    { frequency: 523.25, delay: 0, duration: 0.4 },
+    { frequency: 659.25, delay: 0.12, duration: 0.4 },
+    { frequency: 783.99, delay: 0.24, duration: 0.45 },
+    { frequency: 1046.5, delay: 0.4, duration: 0.55 },
+    { frequency: 1318.51, delay: 0.62, duration: 0.6, peak: 0.055 },
+    { frequency: 1567.98, delay: 0.86, duration: 0.7, peak: 0.05 },
+    { frequency: 1046.5, delay: 1.2, duration: 0.9, peak: 0.045 },
+  ]);
+
+  const context = getContext();
+  if (!context) {
+    return;
+  }
+
+  playNote(context, {
+    frequency: 110,
+    delay: 0,
+    duration: 1.1,
+    peak: 0.04,
+    type: "sine",
+  });
+  playNote(context, {
+    frequency: 55,
+    delay: 0.02,
+    duration: 1.3,
+    peak: 0.05,
+    type: "sine",
+  });
+}
