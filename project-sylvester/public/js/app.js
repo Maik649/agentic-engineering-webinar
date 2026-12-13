@@ -413,32 +413,39 @@ function renderTextTask(stage) {
   submit.textContent = "Lunte zünden";
 
   form.append(label, submit);
+
+  let wrongAttempts = 0;
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    submitTextAnswer(stage, input.value);
+
+    const normalized = normalizeAnswer(input.value);
+    if (!normalized) {
+      setFeedback("Bitte gib eine Antwort ein.", "wrong");
+      input.focus();
+      return;
+    }
+
+    const accepted = (stage.answers || []).map(normalizeAnswer);
+    if (accepted.includes(normalized)) {
+      playCorrect();
+      igniteStage(stage);
+      return;
+    }
+
+    wrongAttempts += 1;
+    playWrong();
+
+    const hint = wrongAttempts >= 2 && stage.hint ? `\nTipp: ${stage.hint}` : "";
+    setFeedback(
+      `Blindgänger! Das war nicht richtig — versuch's noch mal.${hint}`,
+      "wrong",
+    );
+    shakeTaskDialog();
+    input.focus();
   });
 
   elements.taskBody.appendChild(form);
-}
-
-function submitTextAnswer(stage, value) {
-  const normalized = normalizeAnswer(value);
-  if (!normalized) {
-    setFeedback("Bitte gib eine Antwort ein.", "wrong");
-    elements.taskBody.querySelector('input[name="answer"]')?.focus();
-    return;
-  }
-
-  const accepted = (stage.answers || []).map(normalizeAnswer);
-  if (accepted.includes(normalized)) {
-    playCorrect();
-    igniteStage(stage);
-    return;
-  }
-
-  playWrong();
-  setFeedback("Blindgänger! Das war nicht richtig — versuch's noch mal.", "wrong");
-  shakeTaskDialog();
 }
 
 function startSpeedclickTimer(game, stage) {
