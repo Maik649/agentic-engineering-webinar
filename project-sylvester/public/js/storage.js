@@ -16,8 +16,9 @@ function normalizeIgnited(raw, stageNumbers) {
   );
 
   // Only a contiguous prefix counts: a corrupted state with gaps must not unlock later stages.
+  const orderedStageNumbers = [...stageNumbers].sort((a, b) => a - b);
   const contiguous = [];
-  for (const stageNumber of stageNumbers) {
+  for (const stageNumber of orderedStageNumbers) {
     if (!sorted.includes(stageNumber)) {
       break;
     }

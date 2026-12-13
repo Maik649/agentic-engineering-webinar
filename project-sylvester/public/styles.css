@@ -645,7 +645,7 @@ dialog.modal h2 {
   margin-top: 8px;
 }
 
-.task-modal.is-shaking {
+dialog.modal[open].is-shaking {
   animation: shake 0.4s ease;
 }
 
@@ -712,6 +712,17 @@ dialog.modal h2 {
   transform: translate(-50%, 0);
   pointer-events: auto;
   cursor: pointer;
+}
+
+.reward-toast--hint {
+  border-color: rgba(160, 180, 230, 0.35);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(120, 150, 230, 0.12);
+}
+
+.reward-toast--hint .reward-toast__title {
+  color: var(--muted);
 }
 
 .reward-toast__emoji {

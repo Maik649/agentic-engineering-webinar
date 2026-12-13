@@ -15,8 +15,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 2",
       "question": "Was gießt man beim Bleigießen in kaltes Wasser?",
-      "options": ["Wachs", "Blei", "Sand", "Zucker"],
-      "correctIndex": 1,
+      "options": ["Blei", "Wachs", "Sand", "Zucker"],
+      "correctIndex": 0,
       "rewardEmoji": "🔮",
       "reward": "Pling! Eine kleine Glücksfigur ist entstanden."
     },
@@ -25,8 +25,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 3",
       "question": "Welches Tier gilt als Glücksbringer fürs neue Jahr?",
-      "options": ["Glücksschwein", "Glückskatze", "Glückshase", "Glücksesel"],
-      "correctIndex": 0,
+      "options": ["Glückskatze", "Glücksschwein", "Glückshase", "Glücksesel"],
+      "correctIndex": 1,
       "rewardEmoji": "🐷",
       "reward": "Oink! Das Glücksschwein grunzt dir zu."
     },
@@ -35,8 +35,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 4",
       "question": "An welchem Tag feiern wir Silvester?",
-      "options": ["30. Dezember", "31. Dezember", "1. Januar", "24. Dezember"],
-      "correctIndex": 1,
+      "options": ["31. Dezember", "30. Dezember", "1. Januar", "24. Dezember"],
+      "correctIndex": 0,
       "rewardEmoji": "📅",
       "reward": "Der letzte Tag des Jahres ist gezündet!"
     },
@@ -46,12 +46,12 @@
       "fuseLabel": "Lunte 5",
       "question": "Woher hat der Silvestertag seinen Namen?",
       "options": [
-        "Von Papst Silvester I.",
         "Von einem Feuerwerkskönig",
         "Von einem Sternbild",
+        "Von Papst Silvester I.",
         "Von einer Süßigkeit"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "rewardEmoji": "📜",
       "reward": "Ein Stück Geschichte leuchtet auf."
     },
@@ -60,8 +60,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 6",
       "question": "Was zählt man beim Countdown kurz vor Mitternacht?",
-      "options": ["Von 10 bis 1", "Von 1 bis 10", "Von 100 bis 1", "Von A bis Z"],
-      "correctIndex": 0,
+      "options": ["Von 1 bis 10", "Von 100 bis 1", "Von A bis Z", "Von 10 bis 1"],
+      "correctIndex": 3,
       "rewardEmoji": "⏱️",
       "reward": "Zehn, neun, acht … der Funke sprüht!"
     },
@@ -70,8 +70,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 7",
       "question": "Was wünscht man sich in Deutschland zu Silvester?",
-      "options": ["Einen guten Rutsch", "Schöne Ferien", "Frohe Ostern", "Gute Besserung"],
-      "correctIndex": 0,
+      "options": ["Schöne Ferien", "Einen guten Rutsch", "Frohe Ostern", "Gute Besserung"],
+      "correctIndex": 1,
       "rewardEmoji": "🍀",
       "reward": "Guten Rutsch! Die Lunte brennt weiter."
     },
@@ -81,12 +81,12 @@
       "fuseLabel": "Lunte 8",
       "question": "Was nimmt man sich für das neue Jahr oft vor?",
       "options": [
-        "Einen Neujahrsvorsatz",
         "Ein Mittagsschläfchen",
-        "Einen Winterschlaf",
-        "Eine Hausaufgabe"
+        "Eine Hausaufgabe",
+        "Einen Neujahrsvorsatz",
+        "Einen Winterschlaf"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "rewardEmoji": "🎯",
       "reward": "Vorsätze sind kleine Raketen fürs neue Jahr."
     },
@@ -105,8 +105,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 10",
       "question": "Was erleuchtet um Mitternacht den Himmel?",
-      "options": ["Ein Feuerwerk", "Ein Regenbogen", "Ein Sonnenaufgang", "Ein Gewitter"],
-      "correctIndex": 0,
+      "options": ["Ein Regenbogen", "Ein Sonnenaufgang", "Ein Feuerwerk", "Ein Gewitter"],
+      "correctIndex": 2,
       "rewardEmoji": "✨",
       "reward": "Der Himmel glitzert in Gold und Rot."
     },
@@ -125,8 +125,8 @@
       "type": "mc",
       "fuseLabel": "Lunte 12 · Finale",
       "question": "Was ruft man um Mitternacht gemeinsam?",
-      "options": ["Frohes Neues Jahr!", "Frohe Ostern!", "Gute Nacht!", "Schöne Ferien!"],
-      "correctIndex": 0,
+      "options": ["Frohe Ostern!", "Gute Nacht!", "Schöne Ferien!", "Frohes Neues Jahr!"],
+      "correctIndex": 3,
       "rewardEmoji": "🥂",
       "reward": "Alle Lunten brennen — das neue Jahr kann kommen!"
     }

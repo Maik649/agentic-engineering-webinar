@@ -197,7 +197,9 @@ function lockedMessage(stageNumber) {
 
 function handleStageClick(stage, status) {
   if (status === "locked") {
-    elements.status.textContent = lockedMessage(stage.stage);
+    const message = lockedMessage(stage.stage);
+    elements.status.textContent = message;
+    showHint(message);
     return;
   }
 
@@ -322,15 +324,33 @@ function igniteStage(stage) {
   requestAnimationFrame(() => focusStage(next ?? stage.stage));
 }
 
-function showReward(stage, title) {
-  elements.rewardEmoji.textContent = stage.rewardEmoji || "✨";
+function showToast({ emoji, title, text, hint = false }) {
+  elements.rewardEmoji.textContent = emoji;
   elements.rewardTitle.textContent = title;
-  elements.rewardText.textContent = stage.reward || "";
-  elements.liveStatus.textContent = `${title} ${stage.reward || ""}`.trim();
+  elements.rewardText.textContent = text;
+  elements.liveStatus.textContent = `${title} ${text}`.trim();
 
+  elements.rewardToast.classList.toggle("reward-toast--hint", hint);
   elements.rewardToast.classList.add("is-visible");
   window.clearTimeout(rewardTimer);
   rewardTimer = window.setTimeout(hideReward, REWARD_VISIBLE_MS);
+}
+
+function showReward(stage, title) {
+  showToast({
+    emoji: stage.rewardEmoji || "✨",
+    title,
+    text: stage.reward || "",
+  });
+}
+
+function showHint(message) {
+  showToast({
+    emoji: "🔒",
+    title: "Noch verriegelt",
+    text: message,
+    hint: true,
+  });
 }
 
 function hideReward() {
@@ -387,6 +407,8 @@ function wireEvents() {
 
   elements.resetConfirm.addEventListener("click", () => {
     if (!state) {
+      elements.resetDialog.close();
+      elements.status.textContent = "Die Batterie ist noch nicht geladen.";
       return;
     }
 
@@ -401,19 +423,30 @@ function wireEvents() {
 }
 
 function isValidStage(stage) {
-  return (
+  const hasCommonFields =
     stage &&
     Number.isInteger(stage.stage) &&
     stage.stage > 0 &&
     typeof stage.question === "string" &&
     stage.question.length > 0 &&
-    typeof stage.type === "string" &&
-    Array.isArray(stage.options) &&
-    stage.options.length > 1 &&
-    Number.isInteger(stage.correctIndex) &&
-    stage.correctIndex >= 0 &&
-    stage.correctIndex < stage.options.length
-  );
+    typeof stage.type === "string";
+
+  if (!hasCommonFields) {
+    return false;
+  }
+
+  if (stage.type === "mc") {
+    return (
+      Array.isArray(stage.options) &&
+      stage.options.length > 1 &&
+      Number.isInteger(stage.correctIndex) &&
+      stage.correctIndex >= 0 &&
+      stage.correctIndex < stage.options.length
+    );
+  }
+
+  // Other task types are validated by their own renderers in later epics.
+  return true;
 }
 
 async function boot() {
@@ -441,6 +474,9 @@ async function boot() {
   } catch (error) {
     elements.progress.textContent = "Batterie nicht verfügbar";
     elements.status.textContent = `${error.message} Starte das Spiel über "npm run sylvester".`;
+    elements.liveStatus.textContent = error.message;
+    elements.muteToggle.disabled = true;
+    elements.resetButton.disabled = true;
     elements.battery.setAttribute("aria-label", "Batterie konnte nicht geladen werden");
   }
 }
