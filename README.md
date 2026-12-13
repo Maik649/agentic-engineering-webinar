@@ -16,6 +16,10 @@ Das Repo liefert alles, was du für den Workshop brauchst:
 4. **Claude-Code-Konfiguration:** `.claude/settings.json` (Sandbox, Netzwerk-Freigaben, Berechtigungen – für alle gleich) **plus** deine persönliche `.claude/settings.local.json` mit OpenRouter-Key und Modell (per `.gitignore` ignoriert, Vorlage: `.claude/settings.local.example.json`, siehe unten).
 5. **Ein Backend-Platzhalter** (`backend/db.json`) für `json-server`.
 
+> **Projektordner:** Neue Projekte und die fertigen Beispielprojekte liegen unter
+> `C:\Users\gross\projekte\<name>`. Die Pfadangaben `project-<name>/` in dieser Anleitung
+> sind entsprechend zu lesen (siehe `CLAUDE.md` → Projektordner).
+
 Die Slides dazu: [`projektbeschreibung/agentic_workshop_slides.html`](projektbeschreibung/agentic_workshop_slides.html).
 
 ---
