@@ -31,10 +31,10 @@ Grundsatz (gilt für normale Projekte, **nicht** für den Workshop-Modus):
 
 ## Projektordner
 
-- Sobald ein Plan gehärtet wird (`/grilling`), bekommt das Projekt einen eigenen Ordner auf **Root-Ebene** des Repos: `project-<name>/` (z. B. `project-adventskalender/`). Name aus dem Plan ableiten, kurz & kebab-case.
-- **Alles, was zu diesem Projekt gehört, lebt ab dann in diesem Ordner** — nicht verteilt über das Repo-Root:
+- Neue Projekte werden unter **`C:\Users\gross\projekte\<name>`** angelegt — nicht im Repo-Root und nicht an einem anderen Ort. Name aus dem Plan ableiten, kurz & kebab-case (z. B. `C:\Users\gross\projekte\silvester-feuerwerk`).
+- **Alles, was zu diesem Projekt gehört, lebt ab dann in diesem Ordner** — nicht verteilt über ein Repo-Root:
   ```
-  project-<name>/
+  C:\Users\gross\projekte\<name>\
   ├── specs/
   │   └── spec1.md, spec2.md, ...   # Grill-Protokolle (siehe unten)
   ├── docs/adr/
@@ -42,8 +42,9 @@ Grundsatz (gilt für normale Projekte, **nicht** für den Workshop-Modus):
   ├── CHANGELOG.md                  # Changelog dieses Projekts (siehe unten)
   └── ...                           # der eigentliche Code (src/, index.html, etc.)
   ```
-- Der rohe Plan selbst bleibt in `projektbeschreibung/` (Herkunft, siehe `/plan`-Skill) — er wird **nicht** in den Projektordner verschoben, nur das Ergebnis des Härtens und alles danach.
-- Mehrere Projekte können parallel im selben Repo existieren (`project-a/`, `project-b/`) — nie Dateien zwischen Projektordnern teilen oder vermischen.
+- Der rohe Plan bleibt an seinem Herkunftsort (im jeweiligen Repo unter `projektbeschreibung/`, siehe `/plan`-Skill) — er wird **nicht** in den Projektordner verschoben, nur das Ergebnis des Härtens und alles danach.
+- Bestehende Projekte in diesem Repo (`project-adventskalender/`, `project-sylvester/`) bleiben, wo sie sind; die Regel gilt für alle **neuen** Projekte.
+- Mehrere Projekte können parallel unter `C:\Users\gross\projekte` existieren — nie Dateien zwischen Projektordnern teilen oder vermischen.
 
 ## Changelog
 
