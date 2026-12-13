@@ -41,6 +41,7 @@
 
     <main>
       <section class="battery-scene" aria-label="Feuerwerksbatterie">
+        <p class="battery-notice" id="battery-notice" role="status" hidden></p>
         <div class="battery-wrap">
           <div class="battery-cap" aria-hidden="true"></div>
           <div
@@ -52,6 +53,17 @@
           <div class="battery-base" aria-hidden="true"></div>
         </div>
         <p class="status-message" id="status-message"></p>
+      </section>
+
+      <section class="end-state" id="end-state" hidden aria-labelledby="end-state-greeting">
+        <p class="end-state__greeting" id="end-state-greeting">Frohes Neues Jahr!</p>
+        <p class="end-state__text" id="end-state-text"></p>
+        <div class="end-state__actions">
+          <button type="button" class="ghost-button" id="finale-replay-end">
+            Finale nochmal
+          </button>
+          <button type="button" class="primary-button" id="new-game">Neues Spiel</button>
+        </div>
       </section>
     </main>
 
@@ -80,6 +92,21 @@
       <div class="modal-actions">
         <button type="button" class="ghost-button" id="reset-cancel">Abbrechen</button>
         <button type="button" class="danger-button" id="reset-confirm">Zurücksetzen</button>
+      </div>
+    </dialog>
+
+    <dialog class="finale" id="finale-dialog" aria-labelledby="finale-title">
+      <canvas class="finale__canvas" id="finale-canvas" aria-hidden="true"></canvas>
+      <div class="finale__content">
+        <p class="eyebrow">Lunte 12 · Finale</p>
+        <h2 id="finale-title">Frohes Neues Jahr!</h2>
+        <p class="finale__text" id="finale-text"></p>
+        <div class="modal-actions finale__actions">
+          <button type="button" class="ghost-button" id="finale-replay">
+            Nochmal ansehen
+          </button>
+          <button type="button" class="primary-button" id="finale-close">Schließen</button>
+        </div>
       </div>
     </dialog>
 

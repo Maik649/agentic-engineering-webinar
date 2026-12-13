@@ -1,14 +1,27 @@
 import { fetchStages } from "./api.js";
-import { playCorrect, playOpen, playWrong, setMuted } from "./audio.js";
-import { loadState, resetProgress, saveState } from "./storage.js";
+import {
+  playCorrect,
+  playFinale,
+  playOpen,
+  playTick,
+  playWrong,
+  setMuted,
+} from "./audio.js";
+import { isBatteryUnlocked } from "./dateLock.js";
+import { loadState, resetProgress, saveState, shuffle } from "./storage.js";
 
 const STAR_COUNT = 70;
 const REWARD_VISIBLE_MS = 2500;
+const SPEEDCLICK_PENALTY_MS = 2000;
+const FINALE_DURATION_MS = 15000;
+const DATE_LOCK_MESSAGE =
+  "Zu früh dran — das Silvester-Feuerwerk startet erst am 31.12./1.1.!";
 
 const elements = {
   battery: document.querySelector("#battery"),
   progress: document.querySelector("#progress"),
   status: document.querySelector("#status-message"),
+  batteryNotice: document.querySelector("#battery-notice"),
   liveStatus: document.querySelector("#live-status"),
   muteToggle: document.querySelector("#mute-toggle"),
   resetButton: document.querySelector("#reset-button"),
@@ -26,11 +39,23 @@ const elements = {
   rewardTitle: document.querySelector("#reward-title"),
   rewardText: document.querySelector("#reward-text"),
   stars: document.querySelector("#stars"),
+  endState: document.querySelector("#end-state"),
+  endStateText: document.querySelector("#end-state-text"),
+  finaleReplayEnd: document.querySelector("#finale-replay-end"),
+  newGameButton: document.querySelector("#new-game"),
+  finaleDialog: document.querySelector("#finale-dialog"),
+  finaleCanvas: document.querySelector("#finale-canvas"),
+  finaleText: document.querySelector("#finale-text"),
+  finaleReplay: document.querySelector("#finale-replay"),
+  finaleClose: document.querySelector("#finale-close"),
 };
 
 let stages = [];
 let state = null;
 let rewardTimer = null;
+let batteryUnlocked = true;
+let activeSpeedclick = null;
+let finaleAnimation = null;
 
 const STATE_LABELS = {
   ignited: "gezündet",
@@ -44,8 +69,52 @@ const STATE_ICONS = {
   locked: "🔒",
 };
 
+const SYMBOL_LABELS = {
+  "🎆": "Feuerwerk",
+  "🥂": "Sektglas",
+  "🎉": "Konfetti",
+  "🕛": "Mitternacht",
+  "🎇": "Wunderkerze",
+  "🎊": "Party-Popper",
+  "✨": "Funken",
+};
+
+const FIREWORK_PALETTES = [
+  ["#ffd98a", "#ffb347", "#fff3cf", "#ff7a3d"],
+  ["#ff6f91", "#ff9f43", "#ffd166", "#ff4d6d"],
+  ["#7ae7ff", "#9b8cff", "#c8f7ff", "#6fe3ff"],
+];
+
+const FINALE_BURSTS = [
+  { at: 300, x: 0.22, y: 0.34, palette: 0 },
+  { at: 650, x: 0.5, y: 0.24, palette: 0 },
+  { at: 1000, x: 0.78, y: 0.36, palette: 0 },
+  { at: 3000, x: 0.3, y: 0.28, palette: 1 },
+  { at: 3350, x: 0.62, y: 0.2, palette: 1 },
+  { at: 3700, x: 0.85, y: 0.4, palette: 1 },
+  { at: 6000, x: 0.18, y: 0.4, palette: 2 },
+  { at: 6350, x: 0.48, y: 0.18, palette: 2 },
+  { at: 6700, x: 0.78, y: 0.32, palette: 2 },
+  { at: 9500, x: 0.35, y: 0.3, palette: 0 },
+  { at: 9850, x: 0.65, y: 0.26, palette: 1 },
+  { at: 12000, x: 0.5, y: 0.22, palette: 2, count: 120 },
+];
+
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function symbolLabel(symbol) {
+  return SYMBOL_LABELS[symbol] || symbol;
+}
+
+function maxStageNumber() {
+  return stages.length ? stages[stages.length - 1].stage : null;
+}
+
+function finaleStage() {
+  const finaleNumber = maxStageNumber();
+  return stages.find((stage) => stage.stage === finaleNumber) || null;
 }
 
 function initStars() {
@@ -79,6 +148,9 @@ function nextStageNumber() {
 }
 
 function stageState(stageNumber) {
+  if (!batteryUnlocked) {
+    return "locked";
+  }
   if (state.ignited.includes(stageNumber)) {
     return "ignited";
   }
@@ -101,7 +173,18 @@ function updateProgress() {
   const total = stages.length;
   const ignited = state.ignited.length;
 
-  elements.progress.textContent = `${ignited} von ${total} Lunten gezündet`;
+  elements.progress.textContent = batteryUnlocked
+    ? `${ignited} von ${total} Lunten gezündet`
+    : "Batterie verriegelt";
+
+  if (!batteryUnlocked) {
+    elements.batteryNotice.hidden = false;
+    elements.batteryNotice.textContent = DATE_LOCK_MESSAGE;
+    elements.status.textContent = DATE_LOCK_MESSAGE;
+    return;
+  }
+
+  elements.batteryNotice.hidden = true;
 
   if (ignited === total) {
     elements.status.textContent = "Alle Lunten gezündet — frohes neues Jahr!";
@@ -125,7 +208,7 @@ function createStageButton(stage) {
   button.dataset.stage = String(stage.stage);
   button.dataset.state = status;
 
-  if (stage.stage === stages[stages.length - 1].stage) {
+  if (stage.stage === maxStageNumber()) {
     button.classList.add("stage--finale");
   }
 
@@ -175,14 +258,22 @@ function renderBattery() {
     elements.battery.appendChild(createStageButton(stage));
   }
 
-  elements.battery.classList.toggle(
-    "battery--complete",
-    state.ignited.length === stages.length,
-  );
+  const complete = state.ignited.length === stages.length;
+  const showEndState = complete && batteryUnlocked;
+  elements.battery.classList.toggle("battery--complete", showEndState);
+  elements.endState.hidden = !showEndState;
+  if (complete) {
+    elements.endStateText.textContent = `Alle ${stages.length} Lunten sind gezündet.`;
+  }
+
   updateProgress();
 }
 
 function lockedMessage(stageNumber) {
+  if (!batteryUnlocked) {
+    return DATE_LOCK_MESSAGE;
+  }
+
   const next = nextStageNumber();
 
   if (next === null) {
@@ -199,13 +290,17 @@ function handleStageClick(stage, status) {
   if (status === "locked") {
     const message = lockedMessage(stage.stage);
     elements.status.textContent = message;
-    showHint(message);
+    showHint(message, batteryUnlocked ? "Noch verriegelt" : "Zu früh dran");
     return;
   }
 
   if (status === "ignited") {
-    showReward(stage, `${stage.fuseLabel} ist bereits gezündet`);
-    playOpen();
+    if (stage.stage === maxStageNumber()) {
+      showFinale(stage);
+    } else {
+      showReward(stage, `${stage.fuseLabel} ist bereits gezündet`);
+      playOpen();
+    }
     return;
   }
 
@@ -217,9 +312,14 @@ function openTask(stage) {
   elements.taskTitle.textContent = stage.question;
   elements.taskBody.replaceChildren();
   setFeedback("", null);
+  stopSpeedclick();
 
   if (stage.type === "mc") {
     renderMcTask(stage);
+  } else if (stage.type === "text") {
+    renderTextTask(stage);
+  } else if (stage.type === "speedclick") {
+    renderSpeedclickTask(stage);
   } else {
     const message = document.createElement("p");
     message.textContent = "Dieser Aufgabentyp wird noch nicht unterstützt.";
@@ -230,9 +330,13 @@ function openTask(stage) {
   elements.taskDialog.showModal();
   playOpen();
 
-  const firstInput = elements.taskBody.querySelector("input");
-  if (firstInput) {
-    firstInput.focus();
+  const focusTarget =
+    elements.taskBody.querySelector('input[name="answer"]') ||
+    elements.taskBody.querySelector(".text-answer input") ||
+    elements.taskBody.querySelector(".speedclick-tile");
+
+  if (focusTarget) {
+    focusTarget.focus();
   }
 }
 
@@ -276,6 +380,266 @@ function renderMcTask(stage) {
   elements.taskBody.appendChild(form);
 }
 
+function normalizeAnswer(value) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/ß/g, "ss")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/[.!?,;:]+$/g, "");
+}
+
+function renderTextTask(stage) {
+  const form = document.createElement("form");
+  form.noValidate = true;
+
+  const label = document.createElement("label");
+  label.className = "text-answer";
+  label.textContent = "Deine Antwort";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.name = "answer";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.maxLength = 60;
+  label.appendChild(input);
+
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "primary-button";
+  submit.textContent = "Lunte zünden";
+
+  form.append(label, submit);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitTextAnswer(stage, input.value);
+  });
+
+  elements.taskBody.appendChild(form);
+}
+
+function submitTextAnswer(stage, value) {
+  const normalized = normalizeAnswer(value);
+  if (!normalized) {
+    setFeedback("Bitte gib eine Antwort ein.", "wrong");
+    elements.taskBody.querySelector('input[name="answer"]')?.focus();
+    return;
+  }
+
+  const accepted = (stage.answers || []).map(normalizeAnswer);
+  if (accepted.includes(normalized)) {
+    playCorrect();
+    igniteStage(stage);
+    return;
+  }
+
+  playWrong();
+  setFeedback("Blindgänger! Das war nicht richtig — versuch's noch mal.", "wrong");
+  shakeTaskDialog();
+}
+
+function startSpeedclickTimer(game, stage) {
+  if (game.finished || game.untimed || game.timerId) {
+    return;
+  }
+
+  game.timerId = window.setInterval(() => {
+    game.remainingMs = Math.max(0, game.remainingMs - 100);
+    renderSpeedclickProgress(game);
+
+    if (game.remainingMs <= 0) {
+      endSpeedclick(game, stage, false);
+    }
+  }, 100);
+}
+
+function renderSpeedclickProgress(game) {
+  game.timerText.textContent = `${Math.ceil(game.remainingMs / 1000)} Sekunden`;
+  const ratio = Math.max(0, game.remainingMs / game.timeLimitMs);
+  game.timerFill.style.width = `${ratio * 100}%`;
+  game.timerFill.dataset.low = ratio <= 0.25 ? "true" : "false";
+
+  game.targetSymbols.forEach((span, index) => {
+    span.dataset.done = index < game.index ? "true" : "false";
+  });
+}
+
+function handleSpeedclickTile(game, stage, symbol) {
+  if (game.finished) {
+    return;
+  }
+
+  if (symbol === game.sequence[game.index]) {
+    playTick();
+    game.index += 1;
+    setFeedback(`${game.index} von ${game.sequence.length} Symbolen`, "correct");
+
+    if (game.index >= game.sequence.length) {
+      endSpeedclick(game, stage, true);
+      return;
+    }
+  } else {
+    playWrong();
+    if (!game.untimed) {
+      game.remainingMs = Math.max(0, game.remainingMs - SPEEDCLICK_PENALTY_MS);
+      setFeedback("Falsches Symbol — 2 Sekunden abgezogen.", "wrong");
+      renderSpeedclickProgress(game);
+
+      if (game.remainingMs <= 0) {
+        endSpeedclick(game, stage, false);
+        return;
+      }
+    } else {
+      setFeedback("Falsches Symbol — versuch's noch mal.", "wrong");
+    }
+  }
+
+  renderSpeedclickProgress(game);
+}
+
+function endSpeedclick(game, stage, success) {
+  if (game.finished) {
+    return;
+  }
+
+  game.finished = true;
+  window.clearInterval(game.timerId);
+  game.timerId = null;
+
+  for (const tile of game.tiles) {
+    tile.disabled = true;
+  }
+
+  if (success) {
+    playCorrect();
+    igniteStage(stage);
+    return;
+  }
+
+  setFeedback("Die Zeit ist abgelaufen. Versuch es noch einmal!", "wrong");
+  game.retry.hidden = false;
+  game.retry.focus();
+}
+
+function stopSpeedclick() {
+  if (activeSpeedclick) {
+    window.clearInterval(activeSpeedclick.timerId);
+    activeSpeedclick = null;
+  }
+}
+
+function renderSpeedclickTask(stage) {
+  stopSpeedclick();
+  elements.taskBody.replaceChildren();
+  setFeedback("", null);
+
+  const sequence = Array.isArray(stage.sequence) ? stage.sequence : [];
+  const timeLimitMs = Math.max(5, Number(stage.timeLimitSeconds) || 20) * 1000;
+
+  const intro = document.createElement("p");
+  intro.className = "speedclick-intro";
+  intro.textContent = "Klicke die Symbole in der angezeigten Reihenfolge an.";
+
+  const target = document.createElement("p");
+  target.className = "speedclick-target";
+  target.setAttribute("aria-label", `Reihenfolge: ${sequence.map(symbolLabel).join(", ")}`);
+
+  const targetSymbols = sequence.map((symbol) => {
+    const span = document.createElement("span");
+    span.className = "speedclick-target-symbol";
+    span.textContent = symbol;
+    span.setAttribute("aria-hidden", "true");
+    target.appendChild(span);
+    return span;
+  });
+
+  const timer = document.createElement("div");
+  timer.className = "speedclick-timer";
+  const timerBar = document.createElement("div");
+  timerBar.className = "speedclick-timer-bar";
+  const timerFill = document.createElement("span");
+  timerBar.appendChild(timerFill);
+  const timerText = document.createElement("p");
+  timerText.className = "speedclick-time";
+  timerText.setAttribute("role", "timer");
+  timerText.setAttribute("aria-live", "off");
+  timer.append(timerBar, timerText);
+
+  const untimedLabel = document.createElement("label");
+  untimedLabel.className = "speedclick-untimed";
+  const untimedInput = document.createElement("input");
+  untimedInput.type = "checkbox";
+  untimedInput.name = "untimed";
+  const untimedText = document.createElement("span");
+  untimedText.textContent = "Ohne Zeitlimit spielen";
+  untimedLabel.append(untimedInput, untimedText);
+
+  const grid = document.createElement("div");
+  grid.className = "speedclick-grid";
+
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "ghost-button speedclick-retry";
+  retry.textContent = "Nochmal versuchen";
+  retry.hidden = true;
+  retry.addEventListener("click", () => renderSpeedclickTask(stage));
+
+  const game = {
+    sequence,
+    timeLimitMs,
+    remainingMs: timeLimitMs,
+    index: 0,
+    finished: false,
+    untimed: false,
+    timerId: null,
+    targetSymbols,
+    timerContainer: timer,
+    timerFill,
+    timerText,
+    untimedInput,
+    tiles: [],
+    retry,
+  };
+
+  for (const symbol of shuffle(sequence)) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "speedclick-tile";
+    tile.textContent = symbol;
+    tile.setAttribute("aria-label", symbolLabel(symbol));
+    tile.addEventListener("click", () => handleSpeedclickTile(game, stage, symbol));
+    game.tiles.push(tile);
+    grid.appendChild(tile);
+  }
+
+  untimedInput.addEventListener("change", () => {
+    if (game.finished) {
+      return;
+    }
+
+    game.untimed = untimedInput.checked;
+    timer.hidden = game.untimed;
+
+    if (game.untimed) {
+      window.clearInterval(game.timerId);
+      game.timerId = null;
+      setFeedback("Ohne Zeitlimit — nimm dir Zeit.", null);
+    } else {
+      startSpeedclickTimer(game, stage);
+    }
+  });
+
+  elements.taskBody.append(intro, target, timer, untimedLabel, grid, retry);
+
+  activeSpeedclick = game;
+  renderSpeedclickProgress(game);
+  startSpeedclickTimer(game, stage);
+}
+
 function setFeedback(message, tone) {
   elements.taskFeedback.textContent = message;
   if (tone) {
@@ -316,12 +680,22 @@ function igniteStage(stage) {
     saveState(state);
   }
 
+  stopSpeedclick();
   elements.taskDialog.close();
   renderBattery();
+  hideReward();
+
+  if (stage.stage === maxStageNumber()) {
+    showFinale(stage);
+    return;
+  }
+
   showReward(stage, `${stage.fuseLabel} gezündet!`);
 
   const next = nextStageNumber();
-  requestAnimationFrame(() => focusStage(next ?? stage.stage));
+  if (next !== null && batteryUnlocked) {
+    requestAnimationFrame(() => focusStage(next));
+  }
 }
 
 function showToast({ emoji, title, text, hint = false }) {
@@ -344,10 +718,10 @@ function showReward(stage, title) {
   });
 }
 
-function showHint(message) {
+function showHint(message, title = "Noch verriegelt") {
   showToast({
     emoji: "🔒",
-    title: "Noch verriegelt",
+    title,
     text: message,
     hint: true,
   });
@@ -381,9 +755,210 @@ function focusStage(stageNumber) {
   scrollStageIntoView(stageNumber);
 }
 
+function resizeFinaleCanvas(canvas) {
+  const width = canvas.clientWidth || window.innerWidth;
+  const height = canvas.clientHeight || window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = Math.max(1, Math.round(width * dpr));
+  canvas.height = Math.max(1, Math.round(height * dpr));
+
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  return { width, height };
+}
+
+function spawnBurst(particles, canvas, burst) {
+  const palette = FIREWORK_PALETTES[burst.palette] || FIREWORK_PALETTES[0];
+  const count = burst.count || 70;
+  const width = canvas.clientWidth || window.innerWidth;
+  const height = canvas.clientHeight || window.innerHeight;
+  const originX = burst.x * width;
+  const originY = burst.y * height;
+
+  for (let index = 0; index < count; index += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 70 + Math.random() * 200;
+    const life = 1.2 + Math.random() * 1.2;
+
+    particles.push({
+      x: originX,
+      y: originY,
+      px: originX,
+      py: originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life,
+      maxLife: life,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      size: 1.6 + Math.random() * 2.2,
+    });
+  }
+}
+
+function drawStaticFinale(canvas, context) {
+  const width = canvas.clientWidth || window.innerWidth;
+  const height = canvas.clientHeight || window.innerHeight;
+
+  context.clearRect(0, 0, width, height);
+  context.globalCompositeOperation = "lighter";
+
+  const bursts = [
+    { x: 0.25, y: 0.32, palette: 0 },
+    { x: 0.5, y: 0.22, palette: 1 },
+    { x: 0.75, y: 0.34, palette: 2 },
+  ];
+
+  bursts.forEach((burst) => {
+    const palette = FIREWORK_PALETTES[burst.palette];
+    for (let index = 0; index < 48; index += 1) {
+      const angle = (index / 48) * Math.PI * 2;
+      const radius = 26 + (index % 6) * 13;
+      context.globalAlpha = 0.55;
+      context.fillStyle = palette[index % palette.length];
+      context.beginPath();
+      context.arc(
+        burst.x * width + Math.cos(angle) * radius,
+        burst.y * height + Math.sin(angle) * radius,
+        1.8,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    }
+  });
+
+  context.globalAlpha = 1;
+  context.globalCompositeOperation = "source-over";
+}
+
+function stopFinale() {
+  if (finaleAnimation) {
+    finaleAnimation.cancel();
+    finaleAnimation = null;
+  }
+
+  const canvas = elements.finaleCanvas;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  }
+}
+
+function startFinale() {
+  stopFinale();
+
+  const canvas = elements.finaleCanvas;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    return;
+  }
+
+  resizeFinaleCanvas(canvas);
+
+  if (prefersReducedMotion()) {
+    drawStaticFinale(canvas, context);
+    return;
+  }
+
+  const start = performance.now();
+  const particles = [];
+  let last = start;
+  let nextBurst = 0;
+  let frameId = 0;
+
+  const handleResize = () => {
+    resizeFinaleCanvas(canvas);
+  };
+  window.addEventListener("resize", handleResize);
+
+  const loop = (now) => {
+    const elapsed = now - start;
+    const delta = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    while (nextBurst < FINALE_BURSTS.length && elapsed >= FINALE_BURSTS[nextBurst].at) {
+      spawnBurst(particles, canvas, FINALE_BURSTS[nextBurst]);
+      nextBurst += 1;
+    }
+
+    const width = canvas.clientWidth || window.innerWidth;
+    const height = canvas.clientHeight || window.innerHeight;
+    context.clearRect(0, 0, width, height);
+    context.globalCompositeOperation = "lighter";
+    context.lineCap = "round";
+
+    for (let index = particles.length - 1; index >= 0; index -= 1) {
+      const particle = particles[index];
+      particle.life -= delta;
+
+      if (particle.life <= 0) {
+        particles.splice(index, 1);
+        continue;
+      }
+
+      particle.px = particle.x;
+      particle.py = particle.y;
+      particle.vy += 190 * delta;
+      particle.vx *= Math.pow(0.5, delta);
+      particle.vy *= Math.pow(0.8, delta);
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+
+      const alpha = Math.max(0, particle.life / particle.maxLife);
+      context.globalAlpha = alpha;
+      context.strokeStyle = particle.color;
+      context.lineWidth = particle.size * 0.7;
+      context.beginPath();
+      context.moveTo(particle.px, particle.py);
+      context.lineTo(particle.x, particle.y);
+      context.stroke();
+
+      context.fillStyle = particle.color;
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.size * 0.55, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    context.globalAlpha = 1;
+    context.globalCompositeOperation = "source-over";
+
+    if (elapsed < FINALE_DURATION_MS || particles.length > 0) {
+      frameId = requestAnimationFrame(loop);
+    }
+  };
+
+  frameId = requestAnimationFrame(loop);
+  finaleAnimation = {
+    cancel: () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("resize", handleResize);
+    },
+  };
+}
+
+function showFinale(stage) {
+  elements.finaleText.textContent = stage.reward || "Alle Lunten sind gezündet.";
+
+  if (!elements.finaleDialog.open) {
+    elements.finaleDialog.showModal();
+  }
+
+  hideReward();
+  playFinale();
+  startFinale();
+  elements.finaleClose.focus();
+}
+
 function wireEvents() {
   elements.taskClose.addEventListener("click", () => elements.taskDialog.close());
-  elements.taskDialog.addEventListener("close", () => setFeedback("", null));
+  elements.taskDialog.addEventListener("close", () => {
+    setFeedback("", null);
+    stopSpeedclick();
+  });
   elements.rewardToast.addEventListener("click", hideReward);
 
   elements.muteToggle.addEventListener("click", () => {
@@ -399,10 +974,9 @@ function wireEvents() {
     }
   });
 
-  elements.resetButton.addEventListener("click", () => {
-    elements.resetDialog.showModal();
-  });
-
+  const openResetDialog = () => elements.resetDialog.showModal();
+  elements.resetButton.addEventListener("click", openResetDialog);
+  elements.newGameButton.addEventListener("click", openResetDialog);
   elements.resetCancel.addEventListener("click", () => elements.resetDialog.close());
 
   elements.resetConfirm.addEventListener("click", () => {
@@ -418,7 +992,53 @@ function wireEvents() {
     elements.resetDialog.close();
     renderBattery();
     elements.status.textContent = "Fortschritt zurückgesetzt — Lunte 1 ist bereit.";
-    requestAnimationFrame(() => focusStage(1));
+
+    if (batteryUnlocked) {
+      requestAnimationFrame(() => focusStage(1));
+    }
+  });
+
+  elements.finaleClose.addEventListener("click", () => elements.finaleDialog.close());
+  elements.finaleDialog.addEventListener("close", () => {
+    stopFinale();
+
+    if (state && state.ignited.length === stages.length) {
+      requestAnimationFrame(() => {
+        elements.finaleReplayEnd.focus({ preventScroll: true });
+        elements.endState.scrollIntoView({
+          block: "nearest",
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      });
+    }
+  });
+
+  const replayFinale = () => {
+    const stage = finaleStage();
+    if (!stage) {
+      return;
+    }
+    playFinale();
+    startFinale();
+  };
+  elements.finaleReplay.addEventListener("click", replayFinale);
+  elements.finaleReplayEnd.addEventListener("click", () => {
+    const stage = finaleStage();
+    if (stage) {
+      showFinale(stage);
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !state) {
+      return;
+    }
+
+    const unlocked = isBatteryUnlocked();
+    if (unlocked !== batteryUnlocked) {
+      batteryUnlocked = unlocked;
+      renderBattery();
+    }
   });
 }
 
@@ -445,8 +1065,15 @@ function isValidStage(stage) {
     );
   }
 
-  // Other task types are validated by their own renderers in later epics.
-  return true;
+  if (stage.type === "text") {
+    return Array.isArray(stage.answers) && stage.answers.length > 0;
+  }
+
+  if (stage.type === "speedclick") {
+    return Array.isArray(stage.sequence) && stage.sequence.length > 1;
+  }
+
+  return false;
 }
 
 async function boot() {
@@ -461,6 +1088,7 @@ async function boot() {
     }
 
     stages.sort((a, b) => a.stage - b.stage);
+    batteryUnlocked = isBatteryUnlocked();
 
     state = loadState(stages.map((stage) => stage.stage));
     saveState(state);
@@ -468,7 +1096,7 @@ async function boot() {
     renderBattery();
 
     const next = nextStageNumber();
-    if (next !== null) {
+    if (next !== null && batteryUnlocked) {
       requestAnimationFrame(() => scrollStageIntoView(next));
     }
   } catch (error) {

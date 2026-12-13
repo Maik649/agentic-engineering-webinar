@@ -249,6 +249,22 @@ main {
   padding-top: 20px;
 }
 
+.battery-notice {
+  width: min(560px, 92vw);
+  margin: 0 auto 16px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 179, 71, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 179, 71, 0.1);
+  color: var(--gold-strong);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.battery-notice[hidden] {
+  display: none;
+}
+
 .battery-wrap {
   position: relative;
   width: min(560px, 92vw);
@@ -742,6 +758,284 @@ dialog.modal[open].is-shaking {
   font-size: 0.95rem;
 }
 
+/* ---------- Text answers ---------- */
+
+.text-answer {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.text-answer input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.text-answer input:focus-visible {
+  border-color: var(--gold);
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Speedclick ---------- */
+
+.speedclick-intro {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.speedclick-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.speedclick-target-symbol {
+  font-size: 1.65rem;
+  opacity: 0.55;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.speedclick-target-symbol[data-done="true"] {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 6px rgba(255, 179, 71, 0.7));
+}
+
+.speedclick-timer {
+  margin-bottom: 12px;
+}
+
+.speedclick-timer[hidden] {
+  display: none;
+}
+
+.speedclick-timer-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.speedclick-timer-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--amber), var(--gold));
+  transition: width 0.1s linear;
+}
+
+.speedclick-timer-bar span[data-low="true"] {
+  background: linear-gradient(90deg, #ff6b6b, var(--amber));
+}
+
+.speedclick-time {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.speedclick-untimed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 2px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.speedclick-untimed:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.speedclick-untimed input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--amber);
+}
+
+.speedclick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.speedclick-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.speedclick-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(243, 201, 105, 0.55);
+  background: rgba(243, 201, 105, 0.08);
+}
+
+.speedclick-tile:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.speedclick-tile:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.speedclick-retry {
+  margin-top: 4px;
+}
+
+/* ---------- End state ---------- */
+
+.end-state {
+  width: min(560px, 92vw);
+  margin: 28px auto 0;
+  padding: 22px 24px;
+  border: 1px solid rgba(243, 201, 105, 0.45);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(30, 40, 72, 0.85), rgba(14, 20, 40, 0.92));
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(243, 201, 105, 0.12);
+  text-align: center;
+}
+
+.end-state[hidden] {
+  display: none;
+}
+
+.end-state__greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  color: var(--gold-strong);
+  text-shadow: 0 0 24px rgba(243, 201, 105, 0.35);
+}
+
+.end-state__text {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.end-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- Finale ---------- */
+
+dialog.finale {
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: radial-gradient(circle at 50% 20%, #111a36 0%, #070b16 55%, #04060d 100%);
+  color: var(--text);
+  overflow: hidden;
+}
+
+dialog.finale[open] {
+  animation: finaleIn 0.5s ease-out;
+}
+
+dialog.finale::backdrop {
+  background: rgba(2, 4, 10, 0.9);
+}
+
+.finale__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.finale__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 24px 48px;
+  text-align: center;
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 7, 15, 0.72) 100%);
+}
+
+.finale__content h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 4rem);
+  line-height: 1.05;
+  color: var(--gold-strong);
+  text-shadow:
+    0 0 30px rgba(243, 201, 105, 0.45),
+    0 0 70px rgba(255, 179, 71, 0.25);
+}
+
+.finale__text {
+  max-width: 50ch;
+  color: var(--text);
+}
+
+.finale__actions {
+  justify-content: center;
+  margin-top: 22px;
+}
+
+@keyframes finaleIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 620px) {
@@ -789,6 +1083,15 @@ dialog.modal[open].is-shaking {
 
   dialog.modal {
     padding: 20px;
+  }
+
+  .finale__content {
+    padding: 0 18px 36px;
+  }
+
+  .speedclick-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
   }
 }
 

@@ -1,6 +1,15 @@
 const STORAGE_KEY = "silvester-state-v1";
 const STATE_VERSION = 1;
 
+export function shuffle(list) {
+  const copy = [...list];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[randomIndex]] = [copy[randomIndex], copy[index]];
+  }
+  return copy;
+}
+
 export function createInitialState() {
   return {
     version: STATE_VERSION,

@@ -32,11 +32,10 @@
     },
     {
       "stage": 4,
-      "type": "mc",
+      "type": "text",
       "fuseLabel": "Lunte 4",
-      "question": "An welchem Tag feiern wir Silvester?",
-      "options": ["31. Dezember", "30. Dezember", "1. Januar", "24. Dezember"],
-      "correctIndex": 0,
+      "question": "An welchem Tag feiern wir Silvester? (Tag und Monat)",
+      "answers": ["31. Dezember", "31.12.", "31.12"],
       "rewardEmoji": "📅",
       "reward": "Der letzte Tag des Jahres ist gezündet!"
     },
@@ -77,16 +76,10 @@
     },
     {
       "stage": 8,
-      "type": "mc",
+      "type": "text",
       "fuseLabel": "Lunte 8",
       "question": "Was nimmt man sich für das neue Jahr oft vor?",
-      "options": [
-        "Ein Mittagsschläfchen",
-        "Eine Hausaufgabe",
-        "Einen Neujahrsvorsatz",
-        "Einen Winterschlaf"
-      ],
-      "correctIndex": 2,
+      "answers": ["Neujahrsvorsatz", "Vorsatz", "guten Vorsatz", "einen Neujahrsvorsatz"],
       "rewardEmoji": "🎯",
       "reward": "Vorsätze sind kleine Raketen fürs neue Jahr."
     },
@@ -102,21 +95,20 @@
     },
     {
       "stage": 10,
-      "type": "mc",
+      "type": "text",
       "fuseLabel": "Lunte 10",
       "question": "Was erleuchtet um Mitternacht den Himmel?",
-      "options": ["Ein Regenbogen", "Ein Sonnenaufgang", "Ein Feuerwerk", "Ein Gewitter"],
-      "correctIndex": 2,
+      "answers": ["Feuerwerk", "ein Feuerwerk", "Silvesterfeuerwerk"],
       "rewardEmoji": "✨",
       "reward": "Der Himmel glitzert in Gold und Rot."
     },
     {
       "stage": 11,
-      "type": "mc",
+      "type": "speedclick",
       "fuseLabel": "Lunte 11",
-      "question": "Was gehört zu einer Silvesterparty?",
-      "options": ["Konfetti", "Ostereier", "Kürbisse", "Schneemänner"],
-      "correctIndex": 0,
+      "question": "Bringe die Silvester-Symbole in die richtige Reihenfolge!",
+      "sequence": ["🎆", "🥂", "🎉", "🕛", "🎇"],
+      "timeLimitSeconds": 20,
       "rewardEmoji": "🎊",
       "reward": "Konfetti wirbelt durch die Luft!"
     },
