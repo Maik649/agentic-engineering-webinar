@@ -43,12 +43,12 @@ Grundsatz (gilt für normale Projekte, **nicht** für den Workshop-Modus):
   └── ...                           # der eigentliche Code (src/, index.html, etc.)
   ```
 - Der rohe Plan bleibt an seinem Herkunftsort (im jeweiligen Repo unter `projektbeschreibung/`, siehe `/plan`-Skill) — er wird **nicht** in den Projektordner verschoben, nur das Ergebnis des Härtens und alles danach.
-- Bestehende Projekte in diesem Repo (`project-adventskalender/`, `project-sylvester/`) bleiben, wo sie sind; die Regel gilt für alle **neuen** Projekte.
+- Die bisherigen Workshop-Projekte wurden nach `C:\Users\gross\projekte\adventskalender` und `C:\Users\gross\projekte\sylvester` verschoben; dieses Repo enthält nur noch die Workshop-Basis.
 - Mehrere Projekte können parallel unter `C:\Users\gross\projekte` existieren — nie Dateien zwischen Projektordnern teilen oder vermischen.
 
 ## Changelog
 
-- Jede abgeschlossene Arbeitseinheit (Feature, Fix, Epic-Abschnitt) bekommt einen kurzen Eintrag in `project-<name>/CHANGELOG.md`.
+- Jede abgeschlossene Arbeitseinheit (Feature, Fix, Epic-Abschnitt) bekommt einen kurzen Eintrag in `C:\Users\gross\projekte\<name>\CHANGELOG.md`.
 - Der Changelog-Eintrag ist **kurz und nutzerorientiert**: nur was hinzugefügt/geändert wurde, keine Implementierungsdetails. Ziel: der Nutzer sieht auf einen Blick, wo der Agent gerade steht.
 - Format-Vorschlag:
   ```markdown
@@ -61,7 +61,7 @@ Grundsatz (gilt für normale Projekte, **nicht** für den Workshop-Modus):
 
 ## Specs & Epics
 
-- Gehärtete Specs/Grill-Protokolle leben in `project-<name>/specs/` (aufsteigend nummeriert, z. B. `spec1.md`, `spec2.md` — nie überschreiben oder löschen).
+- Gehärtete Specs/Grill-Protokolle leben in `C:\Users\gross\projekte\<name>\specs\` (aufsteigend nummeriert, z. B. `spec1.md`, `spec2.md` — nie überschreiben oder löschen).
 - Epics werden einzeln umgesetzt, nicht parallel. Nach jedem Epic: Review (Agent und/oder Nutzer) → ggf. Fixes → erst dann das nächste Epic starten.
 - Vor dem Umsetzen eines größeren Vorhabens erst einen Plan erstellen und mit dem Nutzer abstimmen, statt direkt loszuimplementieren.
 - **Eigene Features/Epics, die der Plan nicht vorgibt** (z. B. das offene Epic 3 oder eine persönliche Erweiterung): zuerst `/plan-custom-epic` — der Skill klärt Stack, Kenntnisstand und Ressourcen der Person und stellt passende Optionen vor, bevor `/grilling` und `/implement-spec` folgen. Nicht direkt mit der Planung oder Umsetzung beginnen.
@@ -85,7 +85,7 @@ Bevor eine Aufgabe als „fertig" gemeldet wird:
 
 ## Architektur-Entscheidungen (ADR)
 
-- Jede große, folgenreiche Entscheidung während der Umsetzung (nicht jede Kleinigkeit) bekommt einen kurzen **ADR** (Architecture Decision Record) in `project-<name>/docs/adr/NNNN-kurzer-titel.md` (aufsteigend nummeriert, nie überschreiben).
+- Jede große, folgenreiche Entscheidung während der Umsetzung (nicht jede Kleinigkeit) bekommt einen kurzen **ADR** (Architecture Decision Record) in `C:\Users\gross\projekte\<name>\docs\adr\NNNN-kurzer-titel.md` (aufsteigend nummeriert, nie überschreiben).
 - Minimalstruktur pro ADR:
   ```markdown
   # NNNN - <Titel der Entscheidung>
