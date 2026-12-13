@@ -1,0 +1,134 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "type": "mc",
+      "fuseLabel": "Lunte 1",
+      "question": "Welches Land begrüßt das neue Jahr als erstes?",
+      "options": ["Australien", "Neuseeland", "Kiribati", "Fidschi"],
+      "correctIndex": 2,
+      "rewardEmoji": "🌍",
+      "reward": "Der erste Funke springt über — die Reise um die Welt beginnt!"
+    },
+    {
+      "stage": 2,
+      "type": "mc",
+      "fuseLabel": "Lunte 2",
+      "question": "Was gießt man beim Bleigießen in kaltes Wasser?",
+      "options": ["Wachs", "Blei", "Sand", "Zucker"],
+      "correctIndex": 1,
+      "rewardEmoji": "🔮",
+      "reward": "Pling! Eine kleine Glücksfigur ist entstanden."
+    },
+    {
+      "stage": 3,
+      "type": "mc",
+      "fuseLabel": "Lunte 3",
+      "question": "Welches Tier gilt als Glücksbringer fürs neue Jahr?",
+      "options": ["Glücksschwein", "Glückskatze", "Glückshase", "Glücksesel"],
+      "correctIndex": 0,
+      "rewardEmoji": "🐷",
+      "reward": "Oink! Das Glücksschwein grunzt dir zu."
+    },
+    {
+      "stage": 4,
+      "type": "mc",
+      "fuseLabel": "Lunte 4",
+      "question": "An welchem Tag feiern wir Silvester?",
+      "options": ["30. Dezember", "31. Dezember", "1. Januar", "24. Dezember"],
+      "correctIndex": 1,
+      "rewardEmoji": "📅",
+      "reward": "Der letzte Tag des Jahres ist gezündet!"
+    },
+    {
+      "stage": 5,
+      "type": "mc",
+      "fuseLabel": "Lunte 5",
+      "question": "Woher hat der Silvestertag seinen Namen?",
+      "options": [
+        "Von Papst Silvester I.",
+        "Von einem Feuerwerkskönig",
+        "Von einem Sternbild",
+        "Von einer Süßigkeit"
+      ],
+      "correctIndex": 0,
+      "rewardEmoji": "📜",
+      "reward": "Ein Stück Geschichte leuchtet auf."
+    },
+    {
+      "stage": 6,
+      "type": "mc",
+      "fuseLabel": "Lunte 6",
+      "question": "Was zählt man beim Countdown kurz vor Mitternacht?",
+      "options": ["Von 10 bis 1", "Von 1 bis 10", "Von 100 bis 1", "Von A bis Z"],
+      "correctIndex": 0,
+      "rewardEmoji": "⏱️",
+      "reward": "Zehn, neun, acht … der Funke sprüht!"
+    },
+    {
+      "stage": 7,
+      "type": "mc",
+      "fuseLabel": "Lunte 7",
+      "question": "Was wünscht man sich in Deutschland zu Silvester?",
+      "options": ["Einen guten Rutsch", "Schöne Ferien", "Frohe Ostern", "Gute Besserung"],
+      "correctIndex": 0,
+      "rewardEmoji": "🍀",
+      "reward": "Guten Rutsch! Die Lunte brennt weiter."
+    },
+    {
+      "stage": 8,
+      "type": "mc",
+      "fuseLabel": "Lunte 8",
+      "question": "Was nimmt man sich für das neue Jahr oft vor?",
+      "options": [
+        "Einen Neujahrsvorsatz",
+        "Ein Mittagsschläfchen",
+        "Einen Winterschlaf",
+        "Eine Hausaufgabe"
+      ],
+      "correctIndex": 0,
+      "rewardEmoji": "🎯",
+      "reward": "Vorsätze sind kleine Raketen fürs neue Jahr."
+    },
+    {
+      "stage": 9,
+      "type": "mc",
+      "fuseLabel": "Lunte 9",
+      "question": "In welcher Stadt leuchtet ein berühmtes Feuerwerk am Brandenburger Tor?",
+      "options": ["München", "Berlin", "Hamburg", "Köln"],
+      "correctIndex": 1,
+      "rewardEmoji": "🎆",
+      "reward": "Berlin strahlt — der Himmel wird bunt!"
+    },
+    {
+      "stage": 10,
+      "type": "mc",
+      "fuseLabel": "Lunte 10",
+      "question": "Was erleuchtet um Mitternacht den Himmel?",
+      "options": ["Ein Feuerwerk", "Ein Regenbogen", "Ein Sonnenaufgang", "Ein Gewitter"],
+      "correctIndex": 0,
+      "rewardEmoji": "✨",
+      "reward": "Der Himmel glitzert in Gold und Rot."
+    },
+    {
+      "stage": 11,
+      "type": "mc",
+      "fuseLabel": "Lunte 11",
+      "question": "Was gehört zu einer Silvesterparty?",
+      "options": ["Konfetti", "Ostereier", "Kürbisse", "Schneemänner"],
+      "correctIndex": 0,
+      "rewardEmoji": "🎊",
+      "reward": "Konfetti wirbelt durch die Luft!"
+    },
+    {
+      "stage": 12,
+      "type": "mc",
+      "fuseLabel": "Lunte 12 · Finale",
+      "question": "Was ruft man um Mitternacht gemeinsam?",
+      "options": ["Frohes Neues Jahr!", "Frohe Ostern!", "Gute Nacht!", "Schöne Ferien!"],
+      "correctIndex": 0,
+      "rewardEmoji": "🥂",
+      "reward": "Alle Lunten brennen — das neue Jahr kann kommen!"
+    }
+  ]
+}
