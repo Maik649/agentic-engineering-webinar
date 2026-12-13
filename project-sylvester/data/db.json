@@ -79,7 +79,14 @@
       "type": "text",
       "fuseLabel": "Lunte 8",
       "question": "Was nimmt man sich für das neue Jahr oft vor?",
-      "answers": ["Neujahrsvorsatz", "Vorsatz", "guten Vorsatz", "einen Neujahrsvorsatz"],
+      "answers": [
+        "Neujahrsvorsatz",
+        "Vorsatz",
+        "guten Vorsatz",
+        "einen Neujahrsvorsatz",
+        "einen guten Vorsatz",
+        "guter Vorsatz"
+      ],
       "rewardEmoji": "🎯",
       "reward": "Vorsätze sind kleine Raketen fürs neue Jahr."
     },

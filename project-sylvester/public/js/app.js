@@ -384,12 +384,11 @@ function normalizeAnswer(value) {
   return value
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, " ")
     .replace(/ß/g, "ss")
     .replace(/ä/g, "ae")
     .replace(/ö/g, "oe")
     .replace(/ü/g, "ue")
-    .replace(/[.!?,;:]+$/g, "");
+    .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
 function renderTextTask(stage) {
@@ -513,6 +512,7 @@ function endSpeedclick(game, stage, success) {
   for (const tile of game.tiles) {
     tile.disabled = true;
   }
+  game.untimedInput.disabled = true;
 
   if (success) {
     playCorrect();
@@ -586,7 +586,10 @@ function renderSpeedclickTask(stage) {
   retry.className = "ghost-button speedclick-retry";
   retry.textContent = "Nochmal versuchen";
   retry.hidden = true;
-  retry.addEventListener("click", () => renderSpeedclickTask(stage));
+  retry.addEventListener("click", () => {
+    renderSpeedclickTask(stage);
+    elements.taskBody.querySelector(".speedclick-tile")?.focus();
+  });
 
   const game = {
     sequence,
@@ -629,6 +632,7 @@ function renderSpeedclickTask(stage) {
       game.timerId = null;
       setFeedback("Ohne Zeitlimit — nimm dir Zeit.", null);
     } else {
+      setFeedback("", null);
       startSpeedclickTimer(game, stage);
     }
   });
@@ -674,6 +678,14 @@ function submitMcAnswer(stage) {
 }
 
 function igniteStage(stage) {
+  if (!batteryUnlocked) {
+    stopSpeedclick();
+    elements.taskDialog.close();
+    elements.status.textContent = DATE_LOCK_MESSAGE;
+    showHint(DATE_LOCK_MESSAGE, "Zu früh dran");
+    return;
+  }
+
   if (!state.ignited.includes(stage.stage)) {
     state.ignited.push(stage.stage);
     state.ignited.sort((a, b) => a - b);
@@ -861,6 +873,15 @@ function startFinale() {
 
   if (prefersReducedMotion()) {
     drawStaticFinale(canvas, context);
+
+    const handleStaticResize = () => {
+      resizeFinaleCanvas(canvas);
+      drawStaticFinale(canvas, context);
+    };
+    window.addEventListener("resize", handleStaticResize);
+    finaleAnimation = {
+      cancel: () => window.removeEventListener("resize", handleStaticResize),
+    };
     return;
   }
 
@@ -991,9 +1012,9 @@ function wireEvents() {
     hideReward();
     elements.resetDialog.close();
     renderBattery();
-    elements.status.textContent = "Fortschritt zurückgesetzt — Lunte 1 ist bereit.";
 
     if (batteryUnlocked) {
+      elements.status.textContent = "Fortschritt zurückgesetzt — Lunte 1 ist bereit.";
       requestAnimationFrame(() => focusStage(1));
     }
   });
