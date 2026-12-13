@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Eine digitale Silvester-Feuerwerksbatterie: Zünde Lunte für Lunte bis zum großen Finale."
+    />
+    <meta name="theme-color" content="#05070f" />
+    <title>Silvester-Feuerwerk-Batterie</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+
+    <header class="site-header">
+      <div class="site-title">
+        <h1>🎆 Silvester-Feuerwerk-Batterie</h1>
+        <p class="subtitle">Zünde Lunte für Lunte bis zum Mitternachts-Finale.</p>
+      </div>
+
+      <div class="header-actions">
+        <p class="progress" id="progress" aria-live="polite">0 von 12 Lunten gezündet</p>
+        <button
+          type="button"
+          class="icon-button"
+          id="mute-toggle"
+          aria-pressed="false"
+          aria-label="Ton ausschalten"
+          title="Ton ausschalten"
+        >
+          🔊
+        </button>
+        <button type="button" class="ghost-button" id="reset-button">Zurücksetzen</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="battery-scene" aria-label="Feuerwerksbatterie">
+        <div class="battery-wrap">
+          <div class="battery-cap" aria-hidden="true"></div>
+          <div
+            class="battery"
+            id="battery"
+            role="group"
+            aria-label="Feuerwerksbatterie mit zwölf Lunten"
+          ></div>
+          <div class="battery-base" aria-hidden="true"></div>
+        </div>
+        <p class="status-message" id="status-message"></p>
+      </section>
+    </main>
+
+    <dialog class="modal task-modal" id="task-dialog" aria-labelledby="task-title">
+      <p class="eyebrow" id="task-eyebrow"></p>
+      <h2 id="task-title">Aufgabe</h2>
+      <div id="task-body"></div>
+      <p class="feedback" id="task-feedback" role="status" aria-live="polite"></p>
+      <button type="button" class="ghost-button" id="task-close">Abbrechen</button>
+    </dialog>
+
+    <div class="reward-toast" id="reward-toast" aria-hidden="true">
+      <div class="reward-toast__emoji" id="reward-emoji"></div>
+      <div class="reward-toast__content">
+        <p class="reward-toast__title" id="reward-title"></p>
+        <p class="reward-toast__text" id="reward-text"></p>
+      </div>
+    </div>
+
+    <dialog class="modal reset-modal" id="reset-dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Fortschritt zurücksetzen?</h2>
+      <p>
+        Alle gezündeten Lunten werden gelöscht und die Batterie startet wieder bei Lunte 1.
+        Das lässt sich nicht rückgängig machen.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button" id="reset-cancel">Abbrechen</button>
+        <button type="button" class="danger-button" id="reset-confirm">Zurücksetzen</button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="status-message">
+        Bitte aktiviere JavaScript, um die Silvester-Feuerwerksbatterie zu spielen.
+      </p>
+    </noscript>
+  </body>
+</html>

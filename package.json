@@ -16,7 +16,8 @@
 	"main": "index.js",
 	"scripts": {
 		"backend": "json-server backend/db.json",
-		"adventskalender": "json-server project-adventskalender/data/db.json --static project-adventskalender/public"
+		"adventskalender": "json-server project-adventskalender/data/db.json --static project-adventskalender/public",
+		"sylvester": "json-server project-sylvester/data/db.json --static project-sylvester/public"
 	},
 	"devDependencies": {
 		"json-server": "^1.0.0-beta.15"
