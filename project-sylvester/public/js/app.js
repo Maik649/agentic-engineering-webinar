@@ -339,6 +339,18 @@ function hideReward() {
   elements.rewardToast.classList.remove("is-visible");
 }
 
+function scrollStageIntoView(stageNumber) {
+  const button = elements.battery.querySelector(`.stage[data-stage="${stageNumber}"]`);
+  if (!button) {
+    return;
+  }
+
+  button.scrollIntoView({
+    block: "nearest",
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
+}
+
 function focusStage(stageNumber) {
   const button = elements.battery.querySelector(`.stage[data-stage="${stageNumber}"]`);
   if (!button) {
@@ -346,10 +358,7 @@ function focusStage(stageNumber) {
   }
 
   button.focus({ preventScroll: true });
-  button.scrollIntoView({
-    block: "nearest",
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-  });
+  scrollStageIntoView(stageNumber);
 }
 
 function wireEvents() {
@@ -424,6 +433,11 @@ async function boot() {
     saveState(state);
     updateMuteButton();
     renderBattery();
+
+    const next = nextStageNumber();
+    if (next !== null) {
+      requestAnimationFrame(() => scrollStageIntoView(next));
+    }
   } catch (error) {
     elements.progress.textContent = "Batterie nicht verfügbar";
     elements.status.textContent = `${error.message} Starte das Spiel über "npm run sylvester".`;
