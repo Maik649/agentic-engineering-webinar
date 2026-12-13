@@ -36,6 +36,7 @@
       "fuseLabel": "Lunte 4",
       "question": "An welchem Tag feiern wir Silvester? (Tag und Monat)",
       "answers": ["31. Dezember", "31.12.", "31.12"],
+      "hint": "Es ist der letzte Tag des Jahres.",
       "rewardEmoji": "📅",
       "reward": "Der letzte Tag des Jahres ist gezündet!"
     },
@@ -87,6 +88,7 @@
         "einen guten Vorsatz",
         "guter Vorsatz"
       ],
+      "hint": "Das Wort beginnt mit „Neu…“ und endet auf „…satz“.",
       "rewardEmoji": "🎯",
       "reward": "Vorsätze sind kleine Raketen fürs neue Jahr."
     },
@@ -106,6 +108,7 @@
       "fuseLabel": "Lunte 10",
       "question": "Was erleuchtet um Mitternacht den Himmel?",
       "answers": ["Feuerwerk", "ein Feuerwerk", "Silvesterfeuerwerk"],
+      "hint": "Es ist bunt, laut und besteht aus vielen Funken.",
       "rewardEmoji": "✨",
       "reward": "Der Himmel glitzert in Gold und Rot."
     },

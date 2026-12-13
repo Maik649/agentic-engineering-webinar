@@ -22,6 +22,7 @@ Dann **http://localhost:3000** öffnen.
 - Zu Beginn ist nur **Lunte 1** zündbar, alle weiteren Stufen sind verriegelt.
 - Eine richtige Antwort zündet die Lunte und schaltet die nächste Stufe frei.
 - Eine falsche Antwort ist ein **Blindgänger** — die Stufe bleibt bereit, unbegrenzte Versuche.
+- Bei Texteingaben erscheint nach dem zweiten Blindgänger ein hilfreicher Tipp.
 - Aufgaben-Typen: `mc` (Multiple-Choice), `text` (Texteingabe) und `speedclick`
   (Symbole in 20 s in die richtige Reihenfolge bringen — optional **ohne Zeitlimit**).
 - Nach **Lunte 12** erscheint das große Canvas-Mitternachts-Finale sofort — unabhängig von der

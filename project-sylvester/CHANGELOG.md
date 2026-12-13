@@ -8,6 +8,7 @@
 - Kleine Belohnungs-Overlays mit Emoji und Spruch nach jeder gezündeten Lunte eingebaut
 - Reset über eigenen Bestätigungsdialog ergänzt
 - Text- und Speedclick-Aufgaben für mehr Abwechslung auf den Stufen 4, 8, 10 und 11 hinzugefügt
+- Texteingaben zeigen nach dem zweiten Blindgänger einen hilfreichen Tipp
 - Speedclick mit optionalem Zeitlimit und Tastaturbedienung ergänzt
 - Datums-Freischaltung für den echten Silvester-Betrieb (31.12./1.1.) mit Dev-Toggle eingebaut
 - Großes Mitternachts-Finale mit Canvas-Feuerwerk, „Frohes Neues Jahr!“ und Wiederholen ergänzt
